@@ -1,15 +1,11 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("Diff upstream parser regressions", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-diff");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("source.diff"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-diff", "source.diff");
   });
-
-  afterEach(() => editor?.destroy());
 
   it("parses and highlights both sides of a Git binary patch", async () => {
     editor.setText(
